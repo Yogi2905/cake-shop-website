@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ shop_name }} - Fresh Cakes & Bakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <span class="logo">{{ shop_name }}</span>
+    <a class="nav-call" href="tel:{{ phone }}">📞 {{ phone }}</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Fresh from the oven, every single day</p>
+    <h1>{{ shop_name }}</h1>
+    <p class="tagline">{{ tagline }}</p>
+    <div class="hero-actions">
+      <a href="tel:{{ phone }}" class="btn btn-primary">📞 Call to Order</a>
+      <a href="#menu" class="btn btn-outline">View Menu</a>
+    </div>
+  </div>
+  <div class="hero-cake" aria-hidden="true">🎂</div>
+</section>
+
+<!-- MENU -->
+<main id="menu" class="menu">
+  <h2 class="section-title">Our Menu</h2>
+  <p class="section-sub">Every item is freshly baked in small batches. Tap a category to jump right in.</p>
+
+  <div class="category-tabs">
+    {% for cat in categories %}
+    <a href="#cat-{{ loop.index }}" class="tab">{{ cat }}</a>
+    {% endfor %}
+  </div>
+
+  {% for cat in categories %}
+  <div class="category-block" id="cat-{{ loop.index }}">
+    <h3 class="category-title">{{ cat }}</h3>
+    <div class="grid">
+      {% for item in items if item.category == cat %}
+      <article class="card">
+        <div class="card-image">
+          <img src="{{ item.image }}" alt="{{ item.name }}" loading="lazy">
+          <span class="badge">{{ item.badge }}</span>
+        </div>
+        <div class="card-body">
+          <h4>{{ item.name }}</h4>
+          <p class="desc">{{ item.description }}</p>
+          <div class="card-footer">
+            <span class="price">{{ item.price }}</span>
+            <a href="tel:{{ phone }}" class="btn-small">Order</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</main>
+
+<!-- ORDER TICKET / CTA -->
+<section class="order-section">
+  <h2 class="section-title light">Ready to order?</h2>
+  <p class="section-sub light">Tell us what you'd like, your flavour, size, and delivery date — we'll take it from there.</p>
+
+  <div class="ticket">
+    <div class="ticket-top">
+      <p class="ticket-label">Order Ticket</p>
+      <p class="ticket-shop">{{ shop_name }}</p>
+    </div>
+    <div class="ticket-divider"></div>
+    <div class="ticket-body">
+      <p class="ticket-row"><span>Call us directly</span><strong>{{ phone }}</strong></p>
+      <p class="ticket-row"><span>Hours</span><strong>{{ hours }}</strong></p>
+      <p class="ticket-row"><span>Visit us</span><strong>{{ address }}</strong></p>
+    </div>
+    <div class="ticket-divider"></div>
+    <div class="ticket-actions">
+      <a href="tel:{{ phone }}" class="btn btn-primary full">📞 Call Now to Place Order</a>
+      <a href="https://wa.me/{{ whatsapp }}" class="btn btn-whatsapp full" target="_blank" rel="noopener">💬 Message us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-shop">{{ shop_name }}</p>
+  <p>{{ address }}</p>
+  <p>{{ hours }}</p>
+  <p class="footer-copy">© <span id="year"></span> {{ shop_name }}. Baked with ❤ for our customers.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
