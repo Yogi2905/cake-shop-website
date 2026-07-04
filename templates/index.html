@@ -14,7 +14,10 @@
 <header class="nav">
   <div class="nav-inner">
     <span class="logo">{{ shop_name }}</span>
-    <a class="nav-call" href="tel:{{ phone }}">📞 {{ phone }}</a>
+    <div class="nav-actions">
+      <a class="nav-insta" href="{{ instagram_url }}" target="_blank" rel="noopener">📷 Instagram</a>
+      <a class="nav-call" href="tel:{{ phone }}">📞 {{ phone }}</a>
+    </div>
   </div>
 </header>
 
@@ -58,7 +61,7 @@
           <p class="desc">{{ item.description }}</p>
           <div class="card-footer">
             <span class="price">{{ item.price }}</span>
-            <a href="tel:{{ phone }}" class="btn-small">Order</a>
+            <a href="{{ item.whatsapp_link }}" target="_blank" rel="noopener" class="btn-small">💬 Order</a>
           </div>
         </div>
       </article>
@@ -90,6 +93,11 @@
       <a href="https://wa.me/{{ whatsapp }}" class="btn btn-whatsapp full" target="_blank" rel="noopener">💬 Message us on WhatsApp</a>
     </div>
   </div>
+
+  <div class="qr-block">
+    <img src="{{ url_for('static', filename='images/instagram-qr.png') }}" alt="Scan to follow {{ shop_name }} on Instagram" class="qr-code">
+    <p class="qr-label">Scan to follow us on Instagram</p>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -97,6 +105,7 @@
   <p class="footer-shop">{{ shop_name }}</p>
   <p>{{ address }}</p>
   <p>{{ hours }}</p>
+  <p><a href="{{ instagram_url }}" target="_blank" rel="noopener" class="footer-insta">📷 Follow us on Instagram</a></p>
   <p class="footer-copy">© <span id="year"></span> {{ shop_name }}. Baked with ❤ for our customers.</p>
 </footer>
 

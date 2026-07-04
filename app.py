@@ -1,5 +1,5 @@
 """
-Sweet Crumb Bakery - Website
+Yogi's Sweet Crumb Bakery - Website
 =============================
 A simple Flask website to showcase your cake shop, display your products
 with images/prices, and let customers call you directly to place an order.
@@ -17,6 +17,7 @@ HOW TO CUSTOMIZE (no coding experience needed):
 """
 
 from flask import Flask, render_template
+from urllib.parse import quote
 
 app = Flask(__name__)
 
@@ -25,10 +26,11 @@ app = Flask(__name__)
 # ------------------------------------------------------------------
 SHOP_NAME = "Sweet Crumb Bakery"
 TAGLINE = "Handmade cakes, baked with love, delivered with a smile."
-PHONE_NUMBER = "+91 9029446156"          # shown on the site & used by the Call button
-WHATSAPP_NUMBER = "919029446156"          # digits only, with country code, no + or spaces
-ADDRESS = "Shiv Shankar Plaza, Airoli East,Navi Mumbai"
+PHONE_NUMBER = "+91 96650 49971"          # shown on the site
+WHATSAPP_NUMBER = "919665049971"          # digits only, with country code, no + or spaces
+ADDRESS = "705 Shree chamunda garden, Dombivili East, Thane"
 HOURS = "Tue - Sun, 9:00 AM - 8:00 PM (Closed Mondays)"
+INSTAGRAM_URL = "https://www.instagram.com/yogesh_yadwad?igsh=MW5ycDBzM3podzE1MA%3D%3D&utm_source=qr"   # <-- put your real Instagram link here
 
 # ------------------------------------------------------------------
 # 2. MENU / PRODUCTS -- add or edit items here
@@ -41,7 +43,10 @@ ITEMS = [
         "name": "Chocolate Truffle Cake",
         "description": "Rich Belgian chocolate sponge, layered with dark ganache and chocolate shavings.",
         "price": "₹950 / kg",
-        "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+        # TODO: replace with a real photo of your chef/baker.
+        # 1) Put the photo file in static/images/ (e.g. static/images/chef.jpg)
+        # 2) Point to it like this: "image": "/static/images/chef.jpg"
+        "image": "/static/images/truffle cake.jpg",
         "badge": "Bestseller",
     },
     {
@@ -58,6 +63,14 @@ ITEMS = [
         "description": "Light vanilla sponge topped with seasonal fresh fruits and whipped cream.",
         "price": "₹900 / kg",
         "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80",
+        "badge": "Fresh Daily",
+    },
+ {
+        "category": "Signature Cakes",
+        "name": "Delicious Rasmalai Cake",
+        "description": "the traditional Indian sweet with a soft, moist sponge cake.",
+        "price": "₹900 / kg",
+        "image": "/static/images/rasmalaicakenew.jpg",
         "badge": "Fresh Daily",
     },
     {
@@ -90,6 +103,31 @@ ITEMS = [
 CATEGORIES = list(dict.fromkeys(item["category"] for item in ITEMS))
 
 
+def build_whatsapp_link(item_name, item_price):
+    """Creates a WhatsApp link that opens a chat with WHATSAPP_NUMBER and
+    pre-fills a message naming the item the customer wants to order."""
+    message = f"Hi {SHOP_NAME}, I'd like to order: {item_name} ({item_price})"
+    return f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(message)}"
+
+
+def generate_instagram_qr():
+    """Regenerates the QR code image so it always points to the current
+    INSTAGRAM_URL, even after you change it above."""
+    try:
+        import qrcode
+        img = qrcode.make(INSTAGRAM_URL, box_size=10, border=2)
+        img.save("static/images/instagram-qr.png")
+    except Exception as e:
+        print("Could not generate QR code:", e)
+
+
+generate_instagram_qr()
+
+# Attach a ready-to-use WhatsApp order link to every menu item
+for _item in ITEMS:
+    _item["whatsapp_link"] = build_whatsapp_link(_item["name"], _item["price"])
+
+
 @app.route("/")
 def home():
     return render_template(
@@ -100,6 +138,7 @@ def home():
         whatsapp=WHATSAPP_NUMBER,
         address=ADDRESS,
         hours=HOURS,
+        instagram_url=INSTAGRAM_URL,
         categories=CATEGORIES,
         items=ITEMS,
     )

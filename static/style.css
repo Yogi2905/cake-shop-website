@@ -43,6 +43,21 @@ a { text-decoration: none; color: inherit; }
   font-size: 1.3rem;
   color: var(--raspberry);
 }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-insta {
+  color: var(--raspberry);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--raspberry);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.nav-insta:hover { background: var(--raspberry); color: var(--white); transform: translateY(-1px); }
 .nav-call {
   background: var(--cocoa);
   color: var(--cream);
@@ -310,6 +325,28 @@ a { text-decoration: none; color: inherit; }
 .ticket-row strong { text-align: right; font-weight: 600; }
 .ticket-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
 
+/* ---------- QR CODE ---------- */
+.qr-block {
+  margin: 36px auto 0;
+  max-width: 200px;
+  text-align: center;
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 18px;
+}
+.qr-code {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+.qr-label {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cocoa);
+}
+
 /* ---------- FOOTER ---------- */
 .footer {
   text-align: center;
@@ -324,6 +361,13 @@ a { text-decoration: none; color: inherit; }
   margin-bottom: 6px;
 }
 .footer-copy { margin-top: 10px; font-size: 0.8rem; }
+.footer-insta {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--raspberry);
+  font-weight: 600;
+}
+.footer-insta:hover { text-decoration: underline; }
 
 @media (max-width: 600px) {
   .hero { padding-top: 40px; }
