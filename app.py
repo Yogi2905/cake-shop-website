@@ -1,5 +1,5 @@
 """
-Sweet Crumbs by Mohi - Website
+Sweet Crumb Bakery - Website
 =============================
 A simple Flask website to showcase your cake shop, display your products
 with images/prices, and let customers call you directly to place an order.
@@ -23,7 +23,7 @@ app = Flask(__name__)
 # ------------------------------------------------------------------
 # 1. SHOP DETAILS  -- edit these with your real information
 # ------------------------------------------------------------------
-SHOP_NAME = "Crumbs by Mohi"
+SHOP_NAME = "Sweet Crumb Bakery"
 TAGLINE = "Handmade cakes, baked with love, delivered with a smile."
 PHONE_NUMBER = "+91 9029446156"          # shown on the site & used by the Call button
 WHATSAPP_NUMBER = "919029446156"          # digits only, with country code, no + or spaces
