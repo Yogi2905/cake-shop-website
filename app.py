@@ -26,8 +26,8 @@ app = Flask(__name__)
 # ------------------------------------------------------------------
 SHOP_NAME = "Sweet Crumb Bakery"
 TAGLINE = "Handmade cakes, baked with love, delivered with a smile."
-PHONE_NUMBER = "+91 96650 49971"          # shown on the site
-WHATSAPP_NUMBER = "919665049971"          # digits only, with country code, no + or spaces
+PHONE_NUMBER = "+91 90294 46156"          # shown on the site
+WHATSAPP_NUMBER = "919029446156"          # digits only, with country code, no + or spaces
 ADDRESS = "705 Shree chamunda garden, Dombivili East, Thane"
 HOURS = "Tue - Sun, 9:00 AM - 8:00 PM (Closed Mondays)"
 INSTAGRAM_URL = "https://www.instagram.com/yogesh_yadwad?igsh=MW5ycDBzM3podzE1MA%3D%3D&utm_source=qr"   # <-- put your real Instagram link here
